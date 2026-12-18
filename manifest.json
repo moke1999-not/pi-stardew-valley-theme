@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "local.stardew-pi-theme",
+  "name": "星露谷码头主题",
+  "version": "0.1.1",
+  "description": "A Stardew Valley-inspired wharf theme for PI-Desktop.",
+  "main": "main.js",
+  "contributes": {
+    "themes": [
+      {
+        "id": "stardew-wharf",
+        "label": "星露谷码头",
+        "path": "themes/stardew-wharf.css",
+        "base": "dark",
+        "assets": [
+          "assets/wharf-night.jpg",
+          "assets/magnifying-glass.png",
+          "assets/chest-closed.png",
+          "assets/chest-open.png",
+          "assets/galaxy-hammer.png",
+          "assets/furnace.png",
+          "assets/starfruit.png",
+          "assets/secret-note.png",
+          "assets/hat-mouse.png",
+          "assets/composer-frame.webp"
+        ]
+      }
+    ]
+  },
+  "permissions": ["ui.theme"],
+  "engines": {
+    "piDesktop": ">=0.1.0"
+  }
+}

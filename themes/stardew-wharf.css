@@ -1,0 +1,338 @@
+/* Stardew Valley-inspired styling for PI-Desktop's native dark layout. */
+/* Match the weight of the supplied Chinese atlases without remapping bitmap glyphs. */
+@font-face {
+  font-family: "Wharf Han";
+  src: local("Microsoft YaHei Bold"), local("MicrosoftYaHei-Bold"),
+    local("PingFang SC Semibold"), local("Noto Sans CJK SC Bold");
+  font-weight: 400 900;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF01-FF60;
+}
+
+:root[data-theme="dark"] {
+  --ds-bg-primary: #241c21;
+  --font-sans: "Wharf Han", "Trebuchet MS", "Microsoft YaHei UI", "PingFang SC",
+    "Noto Sans CJK SC", sans-serif;
+  --font-reply: "Wharf Han", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --ds-bg-sidebar: #281b1b;
+  --ds-bg-sidebar-image: linear-gradient(180deg, #493023 0%, #281b1b 38%, #1b1720 100%);
+  --ds-bg-secondary: #35271f;
+  --ds-bg-tertiary: #493628;
+  --ds-bg-inset: #1b1720;
+  --ds-bg-under: #17141b;
+  --ds-bg-dock: #2b211f;
+  --ds-bg-dock-raised: #493426;
+  --ds-bg-elevated: color-mix(in oklab, #493426 94%, transparent);
+  --ds-bg-elevated-opaque: #382920;
+  --ds-bg-hover: color-mix(in oklab, #f4d39a 9%, transparent);
+  --ds-bg-active: color-mix(in oklab, #e4aa4e 18%, transparent);
+  --ds-bg-composer: color-mix(in oklab, #2f241f 96%, transparent);
+  --ds-bg-chip: color-mix(in oklab, #f4d39a 8%, transparent);
+  --ds-text-primary: #f3e6ca;
+  --ds-text-secondary: #d5c29f;
+  --ds-text-muted: #b6a17e;
+  --ds-text-faint: #9e8969;
+  --ds-border-default: color-mix(in oklab, #e7bd72 20%, transparent);
+  --ds-border-subtle: color-mix(in oklab, #e7bd72 11%, transparent);
+  --ds-border-strong: color-mix(in oklab, #e7bd72 38%, transparent);
+  --ds-tile: color-mix(in oklab, #f4d39a 5%, transparent);
+  --ds-tile-hover: color-mix(in oklab, #f4d39a 9%, transparent);
+  --ds-tile-deep: color-mix(in oklab, #f4d39a 13%, transparent);
+  --ds-raised: #493426;
+  --ds-raised-shadow: 0 2px 5px #100b0a66;
+  --ds-accent: #e3aa4e;
+  --ds-accent-hover: #f2c56d;
+  --ds-accent-soft: #c88a3b;
+  --ds-focus: #ffd77c;
+  --ds-tool-row-bg: color-mix(in oklab, #211a19 80%, transparent);
+  --ds-success: #8ad46e;
+  --ds-warning: #efb354;
+  --ds-error: #f07867;
+  --ds-purple: #c19aff;
+  --ds-info: #91c9dc;
+}
+
+.chat-surface {
+  background-color: #1b1720;
+  background-image:
+    linear-gradient(180deg, rgb(18 17 27 / 35%), rgb(18 17 27 / 58%)),
+    url("assets/wharf-night.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Replace every native Lucide search glyph with the supplied pixel magnifier. */
+svg.lucide-search {
+  background: url("assets/magnifying-glass.png") center / contain no-repeat;
+  image-rendering: pixelated;
+  stroke: transparent;
+}
+
+.tool-row-icon {
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.tool-row-icon:has(svg.lucide-search) > svg,
+.tool-row-icon:has(svg.lucide-list-checks) > svg,
+.tool-row-icon:has(svg.lucide-terminal) > svg,
+.tool-row-icon:has(svg.lucide-file-text) > svg,
+.tool-row-icon:has(svg.lucide-folder) > svg,
+.tool-row-icon:has(svg.lucide-pencil) > svg,
+.tool-row-icon:has(svg.lucide-globe) > svg,
+.tool-row-icon:has(svg.lucide-git-branch) > svg,
+.tool-row-icon:has(svg.lucide-bot) > svg,
+.tool-row-icon:has(svg.lucide-wrench) > svg,
+.hosted-search .tool-row-icon > svg {
+  display: none;
+}
+
+.tool-row-icon::before {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  content: "";
+}
+
+.tool-row-icon:has(svg.lucide-search)::before,
+.hosted-search .tool-row-icon::before {
+  background-image: url("assets/magnifying-glass.png");
+}
+
+.tool-row-icon:has(svg.lucide-list-checks)::before {
+  background-image: url("assets/chest-closed.png");
+}
+
+.tool-row.open .tool-row-icon:has(svg.lucide-list-checks)::before {
+  background-image: url("assets/chest-open.png");
+}
+
+.tool-row-icon:has(svg.lucide-terminal)::before {
+  background-image: url("assets/furnace.png");
+}
+
+.tool-row-icon:has(svg.lucide-file-text)::before {
+  background-image: url("assets/secret-note.png");
+}
+
+.tool-row-icon:has(svg.lucide-folder)::before,
+.tool-row-icon:has(svg.lucide-pencil)::before,
+.tool-row-icon:has(svg.lucide-globe)::before,
+.tool-row-icon:has(svg.lucide-git-branch)::before,
+.tool-row-icon:has(svg.lucide-bot)::before,
+.tool-row-icon:has(svg.lucide-wrench)::before {
+  background-image: url("assets/galaxy-hammer.png");
+}
+
+/* Replace only the red-boxed lifecycle/subagent glyph with the supplied mouse hat. */
+.tool-row-icon.is-subagent > svg {
+  display: none;
+}
+
+.tool-row-icon.is-subagent::before {
+  background-image: url("assets/hat-mouse.png");
+}
+
+.tool-row-icon:has(svg.lucide-search)::before,
+.hosted-search .tool-row-icon::before {
+  background-image: url("assets/magnifying-glass.png");
+}
+
+/* Markdown fences: make the visible `text` rail a distinct Stardew wood card. */
+.prose-chat .code-block {
+  --code-block-bg: #171d2b;
+  margin: 0.95em 0;
+  border: 2px solid #8b5a32;
+  border-radius: 5px;
+  background: #171d2b;
+  box-shadow: inset 0 0 0 1px #d39a4b66, 0 4px 0 #120d1266;
+  color: #e7dfcf;
+}
+
+.prose-chat .code-block-head {
+  min-height: 34px;
+  padding: 3px 6px 3px 12px;
+  border-bottom: 2px solid #6b4328;
+  background: linear-gradient(180deg, #5a392a 0%, #3b2825 100%);
+  box-shadow: inset 0 1px 0 #e5b86655;
+}
+
+.prose-chat .code-block-lang {
+  color: #f2d28f;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs-plus);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-shadow: 1px 1px 0 #22151a;
+}
+
+.prose-chat .code-block .code-copy-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #b47b3d88;
+  border-radius: 3px;
+  color: #efd18f;
+  background: #2b2028aa;
+  opacity: 0.9;
+}
+
+.prose-chat .code-block .code-copy-btn:hover,
+.prose-chat .code-block .code-copy-btn:focus-visible {
+  color: #fff0bd;
+  background: #8b5a32cc;
+}
+
+.prose-chat .code-block .code-copy-btn.copied {
+  color: #9ce27c;
+}
+
+.prose-chat .code-block pre {
+  padding: 14px 15px 16px;
+  color: #e4dfd5;
+  scrollbar-color: #8b5a32 #171d2b;
+}
+
+.prose-chat .code-block pre code {
+  color: inherit;
+  font-family: var(--font-mono);
+  text-shadow: 1px 1px 0 #0e111a;
+}
+
+/* The current shared task bar uses `.dock`; retain the legacy selectors below. */
+.dock:has(.todo-dock-list) .dock-header-symbol {
+  width: 24px;
+  height: 24px;
+  font-size: 0;
+  background: url("assets/chest-closed.png") center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.dock.is-expanded:has(.todo-dock-list) .dock-header-symbol {
+  background-image: url("assets/chest-open.png");
+}
+
+.dock:has(.todo-dock-list) .todo-dock-row-symbol,
+.todo-dock .todo-dock-row-symbol {
+  display: none;
+}
+
+.tool-row-icon.is-subagent:has(svg)::before {
+  background-image: url("assets/hat-mouse.png");
+}
+
+/* Todo dock: the header is the only chest; expanded rows carry no checkmarks. */
+.todo-dock-header-symbol {
+  width: 24px;
+  height: 24px;
+  background: url("assets/chest-closed.png") center / contain no-repeat;
+  image-rendering: pixelated;
+  font-size: 0;
+}
+
+.todo-dock.is-expanded .todo-dock-header-symbol {
+  background-image: url("assets/chest-open.png");
+}
+
+.todo-dock-row-symbol {
+  display: none;
+}
+
+.tool-row.thinking .tool-row-icon > svg {
+  display: none;
+}
+
+.tool-row.thinking .tool-row-icon::before {
+  background-image: url("assets/starfruit.png");
+}
+
+.tool-row-body > .tool-block:not(.is-plain) {
+  overflow: hidden;
+  margin: 0;
+  border: 2px solid #795131;
+  border-radius: 7px;
+  background: #1d2635e8;
+  box-shadow: inset 0 0 0 1px #c08a4a55, 0 3px 0 #17101666;
+}
+
+.tool-row-body > .tool-block:not(.is-plain) + .tool-block:not(.is-plain) {
+  margin-top: 8px;
+}
+
+.tool-row-body .tool-row-section-head {
+  min-height: 29px;
+  padding: 5px 9px 4px;
+  background: #303846;
+  border-bottom: 1px solid #80603d;
+  color: #e7d5b2;
+  font-family: var(--font-sans);
+  letter-spacing: 0.02em;
+}
+
+.tool-row-body .tool-row-copy {
+  color: #d9b875;
+}
+
+.tool-row-body .tool-row-copy:hover,
+.tool-row-body .tool-row-copy.copied {
+  background: #80603d88;
+  color: #ffe1a0;
+}
+
+.tool-row-body .tool-row-content {
+  border-radius: 0;
+  background: #222b39e8;
+  padding: 12px 14px;
+  color: #e0d7c6;
+  font-family: var(--font-mono);
+  line-height: 1.65;
+}
+
+.composer-shell {
+  border-radius: 0;
+  background: #111735 url("assets/composer-frame.webp") center / 100% 100% no-repeat;
+  padding: 18px 25px 12px;
+  box-shadow: 0 8px 22px #080a1666;
+}
+
+.composer-shell:focus-within {
+  box-shadow: 0 8px 24px #080a1688;
+}
+
+.composer-input-wrap {
+  padding: 9px 12px 0;
+}
+
+.composer-input {
+  color: #f3e7c9;
+}
+
+.composer-placeholder {
+  color: #d8cba9;
+}
+
+.composer-toolbar {
+  padding: 6px 12px 5px;
+}
+
+/* Warm wood edges keep controls legible over the wharf photograph. */
+.ct-icon-btn,
+.composer-dock,
+.search-dialog,
+.tool-row-body,
+.context-card,
+.work-panel {
+  border-color: var(--ds-border-strong);
+}
+
+@media (max-width: 760px) {
+  .chat-surface {
+    background-position: 58% center;
+  }
+}
